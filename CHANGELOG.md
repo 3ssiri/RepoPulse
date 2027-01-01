@@ -11,6 +11,7 @@
 
 ### Fixed
 
+- Ignore notes, disabled workflows and nested examples when detecting GitHub Actions, CI test commands and scanners.
 - Web dashboard keeps the last successful repository selected when a later scan fails, so compare and the on-screen report stay aligned.
 - Compare form error tells humans to scan a repository first (no tool-name jargon). Whitespace-only compare refs are rejected.
 - Compare-before-scan now shows the error in the page instead of failing silently.

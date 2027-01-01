@@ -3,7 +3,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from repopulse.analyzer import build_local_health_report
+from repopulse.analyzer import _load_content_inputs, build_local_health_report
 from repopulse.cli import app
 from repopulse.local_source import (
     IGNORE_DIRS,
@@ -28,6 +28,18 @@ def _seed_healthy_tree(root: Path) -> None:
     pkg = root / "demo"
     pkg.mkdir()
     (pkg / "__init__.py").write_text("", encoding="utf-8")
+
+
+def test_only_load_direct_workflow_yaml_files(tmp_path: Path):
+    workflows = tmp_path / ".github" / "workflows"
+    (workflows / "examples").mkdir(parents=True)
+    for name in ("ci.yml", "build.yaml", "notes.md", "examples/ci.yml"):
+        (workflows / name).write_text("run: pytest", encoding="utf-8")
+
+    files, _ = iter_local_files(tmp_path)
+    loaded: list[str] = []
+    _load_content_inputs(files, loaded.append)
+    assert sorted(loaded) == [".github/workflows/build.yaml", ".github/workflows/ci.yml"]
 
 
 def test_iter_local_files_skips_ignored_dirs(tmp_path: Path):

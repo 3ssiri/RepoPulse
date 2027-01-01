@@ -1,7 +1,7 @@
 from typing import Literal
 
 from repopulse.models import CheckResult, FileItem
-from repopulse.utils import find_file
+from repopulse.utils import find_file, is_workflow_path
 
 # Content-light tokens for common security automation (names/workflow text only).
 SCAN_TOKENS = (
@@ -30,10 +30,9 @@ def run_security_check(files: list[FileItem], workflow_contents: dict[str, str] 
             file.path.lower().endswith(("dependabot.yml", "dependabot.yaml")) for file in files if file.type == "blob"
         )
 
-    workflow_text = " ".join(workflow_contents.values()).lower()
-    workflow_names = " ".join(
-        file.path.lower() for file in files if file.path.lower().startswith(".github/workflows/")
-    )
+    workflows = [file.path for file in files if file.type == "blob" and is_workflow_path(file.path)]
+    workflow_text = " ".join(workflow_contents.get(path, "") for path in workflows).lower()
+    workflow_names = " ".join(workflows).lower()
     signal = f"{workflow_names} {workflow_text}"
     has_codeql = "codeql" in signal
     extra_scanners = sorted({token for token in SCAN_TOKENS if token != "codeql" and token in signal})

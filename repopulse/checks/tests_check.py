@@ -2,7 +2,7 @@ from pathlib import PurePosixPath
 from typing import Literal
 
 from repopulse.models import CheckResult, FileItem
-from repopulse.utils import parse_json_content
+from repopulse.utils import is_workflow_path, parse_json_content
 
 # Content-light heuristics only (file names + pyproject/package.json text). No network.
 
@@ -162,7 +162,9 @@ def _ci_has_test_command(workflow_contents: dict[str, str] | None) -> bool:
     """True when loaded workflow text includes a common test runner token."""
     if not workflow_contents:
         return False
-    signal = " ".join(workflow_contents.values()).lower()
+    signal = " ".join(
+        content for path, content in workflow_contents.items() if is_workflow_path(path)
+    ).lower()
     return any(token in signal for token in CI_TEST_TOKENS)
 
 

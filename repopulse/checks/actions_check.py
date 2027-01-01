@@ -2,6 +2,7 @@ from pathlib import PurePosixPath
 from typing import Literal
 
 from repopulse.models import CheckResult, FileItem
+from repopulse.utils import is_workflow_path
 
 # Content-light tokens only (workflow text + basenames). No network.
 
@@ -109,7 +110,7 @@ def run_actions_check(files: list[FileItem], workflow_contents: dict[str, str] |
     workflows = [
         file.path
         for file in files
-        if file.type == "blob" and file.path.lower().startswith(".github/workflows/")
+        if file.type == "blob" and is_workflow_path(file.path)
     ]
     if not workflows:
         return CheckResult(
