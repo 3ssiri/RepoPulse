@@ -27,7 +27,7 @@ from repopulse.scoring import (
     get_grade,
 )
 from repopulse.settings import RepoPulseConfig, config_to_public_dict
-from repopulse.utils import find_file
+from repopulse.utils import find_file, is_workflow_path
 
 
 def repo_info_from_api(owner: str, repo: str, data: dict) -> RepositoryInfo:
@@ -115,7 +115,7 @@ def _load_content_inputs(
     gitignore_file = find_file(files, {".gitignore"})
     package_json = find_file(files, {"package.json"})
     pyproject = find_file(files, {"pyproject.toml"})
-    workflows = [file for file in files if file.type == "blob" and file.path.lower().startswith(".github/workflows/")]
+    workflows = [file for file in files if file.type == "blob" and is_workflow_path(file.path)]
 
     readme_content = content_loader(readme_file.path) if readme_file else None
     gitignore_content = content_loader(gitignore_file.path) if gitignore_file else None

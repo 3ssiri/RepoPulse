@@ -112,7 +112,7 @@ Content-light heuristics only (no network, no test execution). Max remains 15.
 
 ## GitHub Actions Scoring
 
-Workflows under `.github/workflows/` only. Max remains 15.
+Only `.yml` and `.yaml` files directly inside `.github/workflows/` count. Markdown notes, disabled files and nested examples are ignored. Max remains 15.
 
 Scoring uses **workflow content** first, then **basename hints** (`tests.yaml`, `run-tests.yml`, `ci.yml`, …) and CI plumbing (setup actions, PR/push triggers).
 

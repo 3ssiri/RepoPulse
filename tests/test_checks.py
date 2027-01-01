@@ -13,6 +13,20 @@ def item(path: str, type_: str = "blob") -> FileItem:
     return FileItem(path=path, name=path.split("/")[-1], type=type_)
 
 
+def test_non_workflow_files_do_not_provide_ci_or_scanner_signals():
+    files = [
+        item(".github/workflows/README.md"),
+        item(".github/workflows/ci.yml.disabled"),
+        item(".github/workflows/examples/codeql.yaml"),
+        item(".github/workflows/ci.yml", "tree"),
+    ]
+    contents = {files[0].path: "Run pytest, ruff and trivy locally"}
+
+    assert run_actions_check(files, contents).score == 0
+    assert "No baseline security signals" in run_security_check(files, contents).message
+    assert run_tests_check(files, workflow_contents=contents) == run_tests_check(files)
+
+
 def test_readme_check_scores_complete_readme():
     files = [item("README.md")]
     content = """
