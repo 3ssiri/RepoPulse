@@ -16,6 +16,7 @@
 - Compare-before-scan now shows the error in the page instead of failing silently.
 - In-flight scan/compare results are discarded when a newer request has already changed the selected repository.
 - URL-derived refs use the same 256-character limit as body refs.
+- Scan and compare now resolve percent-encoded branch and release tag names in GitHub URLs.
 - Partial WebMCP tool registration is aborted if any `registerTool` call fails.
 - The web adapter reuses the privacy-check repository payload so scan/compare do not call `get_repo` twice.
 - Private repositories now return the same `404 repository_not_found` as inaccessible ones instead of a distinct `403 private_repository_not_supported`. The old response let an anonymous caller probe which private repository names a deployment's `GITHUB_TOKEN` could read.

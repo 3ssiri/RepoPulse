@@ -37,7 +37,8 @@ repopulse scan https://github.com/psf/requests/releases/tag/v2.32.0
 repopulse scan https://github.com/psf/requests --ref main
 ```
 
-`--ref` overrides a ref embedded in the URL when both are set.
+URL refs are decoded once, so `/tree/fix%2Fdocs` selects `fix/docs`.
+Pass the literal branch or tag name to `--ref`. It overrides any ref embedded in the URL.
 
 ## Local Path Scan
 

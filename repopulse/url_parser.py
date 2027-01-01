@@ -1,4 +1,4 @@
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 
 def parse_github_url(url: str) -> tuple[str, str, str | None]:
@@ -36,4 +36,5 @@ def parse_github_url(url: str) -> tuple[str, str, str | None]:
     elif len(parts) == 3 and parts[2] == "tree":
         raise ValueError("Invalid GitHub tree URL: missing ref.")
 
-    return owner, repo, ref
+    # GitHubClient encodes the ref for the API. Decode URL escapes once, keeping literal "+".
+    return owner, repo, unquote(ref) if ref is not None else None

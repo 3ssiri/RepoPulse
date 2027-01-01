@@ -43,6 +43,19 @@ def test_parse_github_url_tree_deeply_nested_ref():
     assert ref == "release/2026/08"
 
 
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        ("tree/fix%2Fcaf%C3%A9", "fix/café"),
+        ("releases/tag/v1%2Bbuild+2", "v1+build+2"),
+        ("tree/topic/%252F", "topic/%2F"),
+    ],
+)
+def test_parse_github_url_decodes_ref_once(path, expected):
+    url = f"https://github.com/owner/repo/{path}?tab=readme#top"
+    assert parse_github_url(url) == ("owner", "repo", expected)
+
+
 def test_parse_github_url_releases_tag():
     owner, repo, ref = parse_github_url("https://github.com/owner/repo/releases/tag/v1.2.3")
 
